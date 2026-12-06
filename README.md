@@ -1,13 +1,13 @@
 # basecamp
 
-![License](https://img.shields.io/github/license/janmaaarc/basecamp) ![Release](https://img.shields.io/github/v/release/janmaaarc/basecamp) ![Stars](https://img.shields.io/github/stars/janmaaarc/basecamp?style=social)
+![License](https://img.shields.io/github/license/janmarccoloma/basecamp) ![Release](https://img.shields.io/github/v/release/janmarccoloma/basecamp) ![Stars](https://img.shields.io/github/stars/janmarccoloma/basecamp?style=social)
 
 A production-ready setup for Claude Code and Codex. Shared coding rules, per-project memory, an agent-neutral review gate, and token optimization.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/janmaaarc/basecamp.git
+git clone https://github.com/janmarccoloma/basecamp.git
 cd basecamp
 bash setup.sh ~/Documents/your-vault
 ```
@@ -146,6 +146,12 @@ claude plugin marketplace add pbakaus/impeccable
 claude plugin install impeccable@impeccable
 ```
 
+**Optional skills (installed with the Skills CLI, not as plugins):**
+```bash
+# Humanizer: strips AI-writing patterns from prose; CLAUDE.md's Writing Style section calls it
+npx skills add blader/humanizer --global --agent claude-code
+```
+
 **Optional MCP servers:**
 ```bash
 # Context7: current library docs on demand, remote, no install
@@ -169,6 +175,7 @@ codex plugin marketplace add DietrichGebert/ponytail
 codex plugin add ponytail@ponytail
 
 npx skills add JuliusBrussee/caveman -a codex
+npx skills add blader/humanizer --global --agent codex
 npx impeccable
 npx claude-mem install --ide codex-cli
 
@@ -365,6 +372,7 @@ After installing or updating anything with Codex hooks, open `/hooks` in Codex a
 | code-review-graph | Codebase graph (MCP and CLI) for blast-radius analysis and token reduction on large-repo reviews (optional) | Yes, as an MCP server | [tirth8205/code-review-graph](https://github.com/tirth8205/code-review-graph) | MIT |
 | Context7 | Current library docs on demand (optional) | Yes, as an MCP server | [upstash/context7](https://github.com/upstash/context7) | MIT |
 | n8n-mcp | n8n node schemas and workflow validation (optional) | Yes, as an MCP server | [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) | MIT |
+| Humanizer | Removes AI-writing patterns from prose (optional) | Yes, `npx skills add` | [blader/humanizer](https://github.com/blader/humanizer) | MIT |
 
 ## Maintenance
 

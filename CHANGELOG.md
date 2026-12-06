@@ -1,3 +1,13 @@
+## Unreleased
+
+### Added
+- `CLAUDE.md` and `CLAUDE.example.md`: Writing Style asks the agent to avoid the patterns in the `humanizer` skill and to run it on text written for other people. Done Means Verified asks it to consult the advisor tool before finalizing a plan, after a repeated error and before calling a task done.
+- README: optional Humanizer skill install for Claude Code and Codex, plus a Tools table row.
+
+### Changed
+- README badges and clone URL use the renamed GitHub account, `janmarccoloma`.
+
+
 ## v1.13.0: 2026-10-29
 
 ### Added

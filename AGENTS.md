@@ -156,6 +156,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Rendering or screenshotting a screen is not exercising it. Press anything with a handler.
 - A tool's reported success is a claim, not an observation. Assert the state you asked for in the same call.
 - Run final gates and `git status --porcelain` last, after the final edit.
+- When the advisor tool is on, consult it before finalizing a plan, after the same error appears twice, and before calling a task done.
 
 # Git Rules
 
@@ -275,6 +276,7 @@ At session start, Claude will:
 - Never use "+" as a conjunction. Use "and" or "&" instead.
 - No "not X, it's Y" contrasts. State Y directly.
 - No throat-clearing openers ("Here's what...", "Here's the thing"). Start with the point.
+- Avoid the AI-writing patterns in the `humanizer` skill (blader/humanizer) in every reply and document. Run the skill itself on anything written for someone else (messages, emails, posts, READMEs, PR text) before handing it over. Code, commands and exact error text stay untouched. (Requires the humanizer skill. Remove this line if not installed.)
 
 # UI Icons
 
