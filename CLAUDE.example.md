@@ -25,7 +25,7 @@
 - Keep files modular.
 - Never introduce breaking changes without explaining why.
 - No external libraries unless nothing installed works.
-- Use the project dependency file for correct versions. Never assume latest.
+- Use the project dependency file for correct versions. Never assume latest. Check version-specific APIs with Context7 (`resolve-library-id`, then `query-docs`) instead of memory. (Requires the Context7 MCP server. Remove this sentence if not installed.)
 - Follow the existing code style. Don't "improve" unrelated code.
 - Comments: one line only. Explain why, not what. Example: `// retry here because Stripe webhooks fire twice on timeout`
 - Markdown files: kebab-case names (e.g. my-notes.md). Conventional root and meta docs keep their established uppercase names: `README.md`, `CHANGELOG.md`, `CLAUDE.md`, `LICENSE`, and the project memory files (`PROJECT.md`, `MISTAKES.md`, `CONTRACT.md`, `DECISIONS.md`, `DEBT.md`, `REQUIREMENTS.md`).
@@ -136,7 +136,7 @@ At session start, Claude will:
 # Security Scans
 
 - Before editing `.claude/settings.json`, `.claude/settings.local.json`, `~/.codex/config.toml`, hooks, or MCP server config in any project: run `npx ecc-agentshield scan` first if not run recently. Not required for normal coding sessions.
-- A nonzero exit is not automatically a crash. agentshield returns nonzero for policy violations too, so read the output before deciding. A findings report means stop and fix the findings. Proceed only when the output is an uncaught stack trace with no report, and name the error when you do. Stop and ask for any other nonzero exit, for a report followed by a crash, or when the crash points at the file you are about to edit. Never report any of these as a pass.
+- A nonzero exit is not automatically a crash. agentshield returns nonzero for policy violations too, so read the output before deciding. A findings report means stop and fix the findings. Proceed only when the output is an uncaught stack trace with no report, and name the error when you do. Stop and ask for any other nonzero exit, for a report followed by a crash, or when the crash points at the file you are about to edit. Never report any of these as a pass. Known breakage: `EISDIR` in `addDiscoveredFile`, which reads every discovered file behind only an `existsSync` check, so a plugin that ships `.clinerules` as a directory crashes the scan.
 
 # Known Tools (not installed by default)
 

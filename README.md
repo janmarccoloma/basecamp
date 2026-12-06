@@ -84,7 +84,7 @@ cp -r Templates/ ~/Documents/your-vault/Templates/
 
 - Open `~/.claude/CLAUDE.md` and fill in your stack, vault path, and defaults
 - See `CLAUDE.example.md` for a filled-in reference
-- Stack rules in `~/.claude/rules/` load on their own. `typescript.md`, `web.md` and `mobile.md` carry `paths:` frontmatter, so Claude loads each one only when it touches a matching file. `karpathy.md`, `security.md`, `ai-agents.md` and `data.md` load every session. Delete any rule file you don't need. Don't `@`-import the path-scoped ones: an import loads the file every session, which defeats `paths:`.
+- Stack rules in `~/.claude/rules/` load on their own. `typescript.md`, `web.md`, `mobile.md`, `ai-sdk.md` and `supabase.md` carry `paths:` frontmatter, so Claude loads each one only when it touches a matching file. `karpathy.md`, `security.md`, `ai-agents.md` and `data.md` load every session. Delete any rule file you don't need. Don't `@`-import the path-scoped ones: an import loads the file every session, which defeats `paths:`.
 
 ### 3. Install tools
 
@@ -144,12 +144,24 @@ claude plugin install pg@aiguide
 # UI design rules and auditing
 claude plugin marketplace add pbakaus/impeccable
 claude plugin install impeccable@impeccable
+
+# UI/UX design system generator
+claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill
 ```
 
 **Optional skills (installed with the Skills CLI, not as plugins):**
 ```bash
 # Humanizer: strips AI-writing patterns from prose; CLAUDE.md's Writing Style section calls it
 npx skills add blader/humanizer --global --agent claude-code
+
+# Emil Kowalski's motion and interaction skills
+npx skills add emilkowalski/skills --global --agent claude-code
+
+# 3dviz-pro-max: 3D scenes and explainers, a manual clone that nothing auto-updates
+git clone --depth 1 https://github.com/viettranx/3dviz-pro-max.git ~/Developer/tools/3dviz-pro-max
+mkdir -p ~/.claude/skills
+ln -s ~/Developer/tools/3dviz-pro-max/skills/3dviz-pro-max ~/.claude/skills/3dviz-pro-max
 ```
 
 **Optional MCP servers:**
@@ -373,6 +385,9 @@ After installing or updating anything with Codex hooks, open `/hooks` in Codex a
 | Context7 | Current library docs on demand (optional) | Yes, as an MCP server | [upstash/context7](https://github.com/upstash/context7) | MIT |
 | n8n-mcp | n8n node schemas and workflow validation (optional) | Yes, as an MCP server | [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) | MIT |
 | Humanizer | Removes AI-writing patterns from prose (optional) | Yes, `npx skills add` | [blader/humanizer](https://github.com/blader/humanizer) | MIT |
+| UI UX Pro Max | UI/UX design system generator (optional) | Not checked | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT |
+| Emil Kowalski skills | Motion and interaction skills (optional) | Yes, `npx skills add` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT |
+| 3dviz-pro-max | 3D scenes and explainers (optional) | Not checked | [viettranx/3dviz-pro-max](https://github.com/viettranx/3dviz-pro-max) | MIT |
 
 ## Maintenance
 

@@ -142,7 +142,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Keep files under 800 lines. At 800+, flag it and propose a split by responsibility (e.g. utils, hooks, sub-components) before adding more code. Never exceed 1,000 lines.
 - Never introduce breaking changes without explaining why.
 - No external libraries unless nothing installed works.
-- Use the project dependency file for correct versions. Never assume latest.
+- Use the project dependency file for correct versions. Never assume latest. Check version-specific APIs with Context7 (`resolve-library-id`, then `query-docs`) instead of memory. (Requires the Context7 MCP server. Remove this sentence if not installed.)
 - Keep a `.env.example` with every required var (names only, no values). Add, edit, or remove vars there whenever code changes require it, no need to ask each time. Never commit `.env`. If a project's `.gitignore` has a blanket `.env*` rule, add `!.env.example` so the template itself isn't excluded.
 - Comments: one line only. Explain why, not what. Example: `// retry here because Stripe webhooks fire twice on timeout`
 - Markdown files: kebab-case names (e.g. my-notes.md). Conventional root and meta docs keep their established uppercase names: `README.md`, `CHANGELOG.md`, `CLAUDE.md`, `LICENSE`, and the project memory files (`PROJECT.md`, `MISTAKES.md`, `CONTRACT.md`, `DECISIONS.md`, `DEBT.md`, `REQUIREMENTS.md`).
@@ -250,7 +250,7 @@ At session start, Claude will:
 <!-- Requires the agentshield tool (npx ecc-agentshield). Remove this line if not using it. -->
 
 - Before editing `.claude/settings.json`, `.claude/settings.local.json`, `~/.codex/config.toml`, hooks, or MCP server config in any project: run `npx ecc-agentshield scan` first if not run recently. Not required for normal coding sessions.
-- A nonzero exit is not automatically a crash. agentshield returns nonzero for policy violations too, so read the output before deciding. A findings report means stop and fix the findings. Proceed only when the output is an uncaught stack trace with no report, and name the error when you do. Stop and ask for any other nonzero exit, for a report followed by a crash, or when the crash points at the file you are about to edit. Never report any of these as a pass.
+- A nonzero exit is not automatically a crash. agentshield returns nonzero for policy violations too, so read the output before deciding. A findings report means stop and fix the findings. Proceed only when the output is an uncaught stack trace with no report, and name the error when you do. Stop and ask for any other nonzero exit, for a report followed by a crash, or when the crash points at the file you are about to edit. Never report any of these as a pass. Known breakage: `EISDIR` in `addDiscoveredFile`, which reads every discovered file behind only an `existsSync` check, so a plugin that ships `.clinerules` as a directory crashes the scan.
 
 # Known Tools (not installed by default)
 <!-- Optional tools worth knowing about but not part of the default setup. Add your own as you find them. -->
@@ -296,6 +296,13 @@ At session start, Claude will:
 - Never embed credentials directly in workflow or agent config. Use the platform's credential store by reference only.
 - Ground responses in available data. Avoid hallucination by limiting scope.
 
+
+## AI SDK
+
+- Use Vercel AI SDK (`ai` package) for all AI features: `streamText`/`generateText`/`generateObject`, `useChat`/`useCompletion` in React.
+- Never call provider APIs directly unless the SDK lacks the feature.
+- Keep AI logic in server actions or API routes, never client components.
+
 # Data & Database Rules
 
 - Never run destructive queries (DROP, DELETE, TRUNCATE) without a backup plan.
@@ -319,10 +326,26 @@ At session start, Claude will:
 - Handle app lifecycle events (background, foreground, kill) explicitly.
 
 
+## Supabase MCP
+
+- Supabase MCP is connected on some projects, not all. When `mcp__supabase__*` tools are available, use them directly for database operations. When they are not, say so instead of assuming database access.
+- Use `list_tables`, `execute_sql`, `apply_migration` instead of asking for manual SQL.
+- Use `get_logs` and `get_advisors` for debugging before making changes.
+
+## Database Access
+
+- Use Supabase client directly in server components and API routes.
+- Never expose the Supabase service key client-side. Use anon key with RLS only.
+- Always enable Row Level Security (RLS) on every table.
+- Use server-side Supabase client (`createServerClient`) for auth-gated queries.
+- Use client-side Supabase client (`createBrowserClient`) only for real-time subscriptions.
+
+
 # TypeScript Rules
 
 - Always strict mode (`strict: true` in tsconfig).
 - Never use `any`. Use `unknown` and narrow types explicitly.
+- Generate Supabase types and keep them current after every schema change: `generate_typescript_types` when MCP is available, otherwise `supabase gen types typescript`.
 - Prefer interfaces over type aliases for object shapes.
 - Use Zod for runtime validation at API boundaries and AI outputs.
 - Never cast with `as` to silence type errors. Fix the root type.

@@ -11,6 +11,7 @@ paths:
 
 - Always strict mode (`strict: true` in tsconfig).
 - Never use `any`. Use `unknown` and narrow types explicitly.
+- When the project uses Supabase, generate its types and keep them current after every schema change: `generate_typescript_types` when MCP is available, otherwise `supabase gen types typescript`.
 - Prefer interfaces over type aliases for object shapes.
 - Use Zod for runtime validation at API boundaries and AI outputs.
 - Never cast with `as` to silence type errors. Fix the root type.

@@ -3,6 +3,10 @@
 ### Added
 - `CLAUDE.md` and `CLAUDE.example.md`: Writing Style asks the agent to avoid the patterns in the `humanizer` skill and to run it on text written for other people. Done Means Verified asks it to consult the advisor tool before finalizing a plan, after a repeated error and before calling a task done.
 - README: optional Humanizer skill install for Claude Code and Codex, plus a Tools table row.
+- Path-scoped rules `ai-sdk.md` and `supabase.md` (AI SDK use, Supabase MCP and database access with RLS).
+- `typescript.md`: generate Supabase types after every schema change.
+- `CLAUDE.md` and `CLAUDE.example.md`: check version-specific APIs with Context7, and the known agentshield `EISDIR` crash.
+- README: optional UI UX Pro Max, Emil Kowalski skills and 3dviz-pro-max, with Tools table rows.
 
 ### Changed
 - README badges and clone URL use the renamed GitHub account, `janmarccoloma`.
