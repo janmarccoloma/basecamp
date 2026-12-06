@@ -299,7 +299,7 @@ At session start, Claude will:
 
 ## AI SDK
 
-- Use Vercel AI SDK (`ai` package) for all AI features: `streamText`/`generateText`/`generateObject`, `useChat`/`useCompletion` in React.
+- When the project uses the Vercel AI SDK (`ai` package), use it for all AI features: `streamText`/`generateText`/`generateObject`, `useChat`/`useCompletion` in React.
 - Never call provider APIs directly unless the SDK lacks the feature.
 - Keep AI logic in server actions or API routes, never client components.
 
@@ -338,14 +338,14 @@ At session start, Claude will:
 - Never expose the Supabase service key client-side. Use anon key with RLS only.
 - Always enable Row Level Security (RLS) on every table.
 - Use server-side Supabase client (`createServerClient`) for auth-gated queries.
-- Use client-side Supabase client (`createBrowserClient`) only for real-time subscriptions.
+- Use `createBrowserClient` for client-side auth and realtime. Keep data reads and writes on the server where possible.
 
 
 # TypeScript Rules
 
 - Always strict mode (`strict: true` in tsconfig).
 - Never use `any`. Use `unknown` and narrow types explicitly.
-- Generate Supabase types and keep them current after every schema change: `generate_typescript_types` when MCP is available, otherwise `supabase gen types typescript`.
+- When the project uses Supabase, generate its types and keep them current after every schema change: `generate_typescript_types` when MCP is available, otherwise `supabase gen types typescript`.
 - Prefer interfaces over type aliases for object shapes.
 - Use Zod for runtime validation at API boundaries and AI outputs.
 - Never cast with `as` to silence type errors. Fix the root type.
